@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryNet — Decentralized Personal AI Memory Subnet</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.min.css">
+    <style>
+        :root {
+            --r-background-color: #0a0a0f;
+            --r-main-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --r-heading-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --r-main-color: #e0e0e0;
+            --r-heading-color: #ffffff;
+            --r-link-color: #7c5cfc;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        .reveal {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: -0.02em;
+        }
+
+        .reveal h1 { font-size: 2.4em; }
+        .reveal h2 { font-size: 1.6em; }
+        .reveal h3 { font-size: 1.2em; color: #a0a0b0; font-weight: 500; }
+
+        .reveal .slide-background {
+            background: linear-gradient(135deg, #0a0a0f 0%, #12121f 100%);
+        }
+
+        .accent { color: #7c5cfc; }
+        .accent-green { color: #00d4aa; }
+        .accent-orange { color: #ff8c42; }
+        .accent-red { color: #ff4757; }
+
+        .reveal section {
+            text-align: left;
+            padding: 0 40px;
+        }
+
+        .reveal .center-slide {
+            text-align: center;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            background: rgba(124, 92, 252, 0.08);
+            border: 1px solid rgba(124, 92, 252, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: #7c5cfc;
+            line-height: 1;
+        }
+
+        .stat-box .label {
+            font-size: 0.7em;
+            color: #a0a0b0;
+            margin-top: 8px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 8px 0;
+        }
+
+        .card h4 {
+            color: #7c5cfc;
+            font-size: 0.9em;
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 0.65em;
+            color: #b0b0c0;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            font-size: 0.6em;
+        }
+
+        .comparison-table th {
+            background: rgba(124, 92, 252, 0.15);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #ffffff;
+            border-bottom: 2px solid rgba(124, 92, 252, 0.3);
+        }
+
+        .comparison-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: #c0c0d0;
+        }
+
+        .comparison-table tr:nth-child(even) td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .check { color: #00d4aa; }
+        .cross { color: #ff4757; }
+        .partial { color: #ff8c42; }
+
+        .timeline {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .timeline-marker {
+            width: 40px;
+            min-width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(124, 92, 252, 0.2);
+            border: 2px solid #7c5cfc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.7em;
+            color: #7c5cfc;
+            margin-right: 16px;
+        }
+
+        .timeline-content h4 {
+            margin: 0;
+            font-size: 0.85em;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .timeline-content p {
+            margin: 4px 0 0 0;
+            font-size: 0.6em;
+            color: #a0a0b0;
+        }
+
+        .score-bar {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+
+        .score-bar .label {
+            width: 180px;
+            font-size: 0.65em;
+            color: #c0c0d0;
+        }
+
+        .score-bar .bar-bg {
+            flex: 1;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 0 12px;
+        }
+
+        .score-bar .bar-fill {
+            height: 100%;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #7c5cfc, #a78bfa);
+        }
+
+        .score-bar .value {
+            font-size: 0.7em;
+            font-weight: 700;
+            color: #7c5cfc;
+            width: 40px;
+        }
+
+        .arch-box {
+            background: rgba(124, 92, 252, 0.06);
+            border: 1px solid rgba(124, 92, 252, 0.15);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            font-size: 0.7em;
+            color: #c0c0d0;
+        }
+
+        .arch-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .arch-arrow {
+            text-align: center;
+            color: #7c5cfc;
+            font-size: 1.2em;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .team-card .name {
+            font-size: 1em;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .team-card .role {
+            font-size: 0.65em;
+            color: #7c5cfc;
+            font-weight: 500;
+        }
+
+        .team-card .desc {
+            font-size: 0.55em;
+            color: #a0a0b0;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        .reveal ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .reveal ul li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+            font-size: 0.75em;
+            color: #c0c0d0;
+        }
+
+        .reveal ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #7c5cfc;
+        }
+
+        .subtitle {
+            font-size: 0.85em;
+            color: #a0a0b0;
+            font-weight: 400;
+            margin-top: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(124, 92, 252, 0.15);
+            border: 1px solid rgba(124, 92, 252, 0.3);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.55em;
+            color: #a78bfa;
+            margin: 4px;
+        }
+
+        .slide-number {
+            color: rgba(124, 92, 252, 0.4) !important;
+        }
+
+        .small-text {
+            font-size: 0.55em;
+            color: #808090;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- SLIDE 1: Title -->
+            <section class="center-slide">
+                <h1 style="font-size: 2.8em; margin-bottom: 0;">
+                    <span class="accent">Memory</span>Net
+                </h1>
+                <h3 style="font-weight: 400; margin-top: 12px;">
+                    Decentralized Personal AI Memory Subnet
+                </h3>
+                <div style="margin-top: 40px;">
+                    <span class="tag">Bittensor Subnet Ideathon</span>
+                    <span class="tag">February 2026</span>
+                </div>
+                <p style="margin-top: 40px; font-size: 0.65em; color: #808090;">
+                    by OmniAura &nbsp;·&nbsp; heyditto.ai
+                </p>
+            </section>
+
+            <!-- SLIDE 2: The Problem -->
+            <section>
+                <h2>The Problem: <span class="accent">AI Memory Is Broken</span></h2>
+                <p class="subtitle">620M+ users. Zero memory portability.</p>
+
+                <div class="two-col" style="margin-top: 24px;">
+                    <div>
+                        <div class="card">
+                            <h4>Walled Gardens</h4>
+                            <p>ChatGPT, Claude, and Gemini all store your memories — but lock them to their platform. Switch providers? Start from zero.</p>
+                        </div>
+                        <div class="card">
+                            <h4>No Ownership</h4>
+                            <p>Your personal knowledge, preferences, and relationships are stored on corporate servers. You can't export, inspect, or control them.</p>
+                        </div>
+                        <div class="card">
+                            <h4>No Competition</h4>
+                            <p>Single-provider memory means no competitive pressure on quality. You get whatever your AI vendor decides to ship.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="stat-grid" style="grid-template-columns: 1fr;">
+                            <div class="stat-box">
+                                <div class="number">620M+</div>
+                                <div class="label">Monthly AI assistant users</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="number">0%</div>
+                                <div class="label">Memory portability across providers</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="number">$15B+</div>
+                                <div class="label">AI personalization market by 2028</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: The Solution -->
+            <section>
+                <h2>The Solution: <span class="accent">MemoryNet</span></h2>
+                <p class="subtitle">A competitive marketplace for AI memory on Bittensor</p>
+
+                <div class="arch-flow" style="margin-top: 20px;">
+                    <div class="arch-box" style="border-color: rgba(0, 212, 170, 0.3); background: rgba(0, 212, 170, 0.06);">
+                        <strong style="color: #00d4aa;">Users & AI Apps</strong><br>
+                        Ditto · Claude · ChatGPT · Custom Agents
+                    </div>
+                    <div class="arch-arrow">▼</div>
+                    <div class="arch-box">
+                        <strong style="color: #a78bfa;">MCP Protocol Layer</strong><br>
+                        Standard API — search_memories · save_memory · get_graph · assemble_context
+                    </div>
+                    <div class="arch-arrow">▼</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="arch-box" style="border-color: rgba(255, 140, 66, 0.3); background: rgba(255, 140, 66, 0.06);">
+                            <strong style="color: #ff8c42;">Miners</strong><br>
+                            Compete on memory quality<br>
+                            Ingest · Retrieve · Graph · Assemble
+                        </div>
+                        <div class="arch-box" style="border-color: rgba(0, 212, 170, 0.3); background: rgba(0, 212, 170, 0.06);">
+                            <strong style="color: #00d4aa;">Validators</strong><br>
+                            Evaluate with synthetic benchmarks<br>
+                            Accuracy · Completeness · Privacy
+                        </div>
+                    </div>
+                    <div class="arch-arrow">▼</div>
+                    <div class="arch-box" style="border-color: rgba(124, 92, 252, 0.4); background: rgba(124, 92, 252, 0.1);">
+                        <strong style="color: #7c5cfc;">Bittensor Network</strong><br>
+                        Yuma Consensus · Dynamic TAO · TAO Emissions
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: Miners — What They Do -->
+            <section>
+                <h2>Miner Design: <span class="accent">Four Core Tasks</span></h2>
+                <p class="subtitle">Each task requires genuine AI intelligence — no shortcuts</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px;">
+                    <div class="card">
+                        <h4>1. Memory Ingestion</h4>
+                        <p><strong style="color: #e0e0e0;">Input:</strong> Raw conversation transcript<br>
+                        <strong style="color: #e0e0e0;">Output:</strong> Structured memories (facts, preferences, relationships, events)<br><br>
+                        Requires NLU for entity extraction, classification, and confidence scoring. Regex and keyword matching fail on implicit references.</p>
+                    </div>
+                    <div class="card">
+                        <h4>2. Memory Retrieval</h4>
+                        <p><strong style="color: #e0e0e0;">Input:</strong> Natural language query + user ID<br>
+                        <strong style="color: #e0e0e0;">Output:</strong> Ranked relevant memories with scores<br><br>
+                        Requires semantic search via vector embeddings. Must handle paraphrased queries, temporal context, and ambiguity.</p>
+                    </div>
+                    <div class="card">
+                        <h4>3. Knowledge Graph Construction</h4>
+                        <p><strong style="color: #e0e0e0;">Input:</strong> User's accumulated memories<br>
+                        <strong style="color: #e0e0e0;">Output:</strong> Entity-relationship graph<br><br>
+                        Requires entity resolution (linking "Sarah" across conversations), relationship inference, and temporal consistency.</p>
+                    </div>
+                    <div class="card">
+                        <h4>4. Context Assembly</h4>
+                        <p><strong style="color: #e0e0e0;">Input:</strong> Conversation + user profile + memories<br>
+                        <strong style="color: #e0e0e0;">Output:</strong> Optimized context block for any LLM<br><br>
+                        Requires relevance ranking across hundreds of memories to select the most useful subset within a token budget.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: Validator Scoring -->
+            <section>
+                <h2>Validator Design: <span class="accent">Scoring Methodology</span></h2>
+                <p class="subtitle">Automated evaluation with synthetic ground truth</p>
+
+                <div style="margin-top: 24px;">
+                    <div class="score-bar">
+                        <span class="label">Retrieval Accuracy</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 35%;"></div></div>
+                        <span class="value">35%</span>
+                    </div>
+                    <div class="score-bar">
+                        <span class="label">Graph Quality</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 20%;"></div></div>
+                        <span class="value">20%</span>
+                    </div>
+                    <div class="score-bar">
+                        <span class="label">Completeness (Recall)</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 20%;"></div></div>
+                        <span class="value">20%</span>
+                    </div>
+                    <div class="score-bar">
+                        <span class="label">Latency</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 15%;"></div></div>
+                        <span class="value">15%</span>
+                    </div>
+                    <div class="score-bar">
+                        <span class="label">Privacy Preservation</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 10%;"></div></div>
+                        <span class="value">10%</span>
+                    </div>
+                </div>
+
+                <div class="two-col" style="margin-top: 20px;">
+                    <div class="card">
+                        <h4>Anti-Gaming</h4>
+                        <p>• Rotating synthetic datasets each epoch<br>
+                        • Cross-validator consistency checks<br>
+                        • Adversarial privacy probes<br>
+                        • Exponential score averaging</p>
+                    </div>
+                    <div class="card">
+                        <h4>Evaluation Cadence</h4>
+                        <p>• Every miner evaluated once per epoch (360 blocks)<br>
+                        • Random task type rotation prevents specialization<br>
+                        • Progressive difficulty increases over time<br>
+                        • Privacy violations trigger 50% overall penalty</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 6: Proof of Intelligence -->
+            <section>
+                <h2>Proof of Intelligence: <span class="accent">Not Just Compute</span></h2>
+                <p class="subtitle">Every task requires genuine AI capabilities</p>
+
+                <table class="comparison-table" style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Intelligence Required</th>
+                            <th>Why Shortcuts Fail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Memory Retrieval</td>
+                            <td>Semantic understanding</td>
+                            <td>Keyword matching fails on paraphrased queries</td>
+                        </tr>
+                        <tr>
+                            <td>Entity Extraction</td>
+                            <td>Natural language understanding</td>
+                            <td>Regex fails on implicit references ("my boss")</td>
+                        </tr>
+                        <tr>
+                            <td>Knowledge Graph</td>
+                            <td>Relationship inference</td>
+                            <td>No lookup table — must reason over context</td>
+                        </tr>
+                        <tr>
+                            <td>Context Assembly</td>
+                            <td>Contextual reasoning</td>
+                            <td>Random selection scores poorly vs. relevant selection</td>
+                        </tr>
+                        <tr>
+                            <td>Privacy</td>
+                            <td>Data isolation awareness</td>
+                            <td>Shared state immediately leaks in adversarial probes</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h4>Computational Proof of Effort</h4>
+                    <p>Every task requires measurable work: vector embedding generation (GPU), NLP model inference, graph algorithm execution, and relevance scoring. Validators verify actual work was performed by testing outputs against ground truth that cannot be pre-computed.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 7: Market & Competition -->
+            <section>
+                <h2>Market Opportunity: <span class="accent">Greenfield</span></h2>
+                <p class="subtitle">No existing Bittensor subnet addresses personal AI memory</p>
+
+                <div class="two-col" style="margin-top: 16px;">
+                    <div>
+                        <h3 style="font-size: 0.85em; margin-bottom: 12px;">vs. Centralized Providers</h3>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Centralized</th>
+                                    <th>MemoryNet</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Quality</td>
+                                    <td class="cross">No competition</td>
+                                    <td class="check">Market-driven</td>
+                                </tr>
+                                <tr>
+                                    <td>Portability</td>
+                                    <td class="cross">Zero</td>
+                                    <td class="check">Full (MCP)</td>
+                                </tr>
+                                <tr>
+                                    <td>Ownership</td>
+                                    <td class="cross">Provider</td>
+                                    <td class="check">User</td>
+                                </tr>
+                                <tr>
+                                    <td>Privacy</td>
+                                    <td class="partial">Trust corp</td>
+                                    <td class="check">Cryptographic</td>
+                                </tr>
+                                <tr>
+                                    <td>Cost</td>
+                                    <td class="partial">Bundled</td>
+                                    <td class="check">Pay-per-query</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 0.85em; margin-bottom: 12px;">vs. Bittensor Subnets</h3>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Subnet</th>
+                                    <th>Focus</th>
+                                    <th>Gap</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Loosh (SN78)</td>
+                                    <td>Robotics cognition</td>
+                                    <td>Not personal memory</td>
+                                </tr>
+                                <tr>
+                                    <td>Data Universe</td>
+                                    <td>Data storage</td>
+                                    <td>No semantic retrieval</td>
+                                </tr>
+                                <tr>
+                                    <td>Apex (SN1)</td>
+                                    <td>LLM inference</td>
+                                    <td>No memory layer</td>
+                                </tr>
+                                <tr>
+                                    <td>Manifold</td>
+                                    <td>Multimodal AI</td>
+                                    <td>Processing, not memory</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: #7c5cfc; font-weight: 600;">MemoryNet</td>
+                                    <td style="color: #7c5cfc;">Personal memory</td>
+                                    <td style="color: #00d4aa;">Greenfield ✓</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 8: Go-to-Market -->
+            <section>
+                <h2>Go-to-Market: <span class="accent">Concrete Path</span></h2>
+                <p class="subtitle">Reference implementation on Day 1, expanding via MCP ecosystem</p>
+
+                <div class="timeline" style="margin-top: 16px;">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">1</div>
+                        <div class="timeline-content">
+                            <h4>Reference Implementation <span style="font-size: 0.7em; color: #7c5cfc;">(Months 1-3)</span></h4>
+                            <p>Ditto (heyditto.ai) integrates MemoryNet as decentralized memory backend. 500+ existing users provide immediate demand. Ditto's knowledge graph + vector search = reference miner implementation.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2</div>
+                        <div class="timeline-content">
+                            <h4>MCP Ecosystem <span style="font-size: 0.7em; color: #7c5cfc;">(Months 4-6)</span></h4>
+                            <p>Publish MemoryNet MCP server for any AI tool. Target Claude Desktop, Cursor, VS Code + Continue, Windsurf. Zero-cost acquisition — users bring their own AI subscriptions.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">3</div>
+                        <div class="timeline-content">
+                            <h4>Developer SDK <span style="font-size: 0.7em; color: #7c5cfc;">(Months 7-12)</span></h4>
+                            <p>Open-source TypeScript & Python SDKs. Managed API for enterprises. Documentation, tutorials, example applications. Make persistent memory trivial to add to any AI app.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">4</div>
+                        <div class="timeline-content">
+                            <h4>Memory Wallet <span style="font-size: 0.7em; color: #7c5cfc;">(Year 2+)</span></h4>
+                            <p>Consumer-facing "memory wallet" — own, manage, export/import AI memories. Selective sharing (family, team, community). Your AI memory, portable like a crypto wallet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 9: Team & Traction -->
+            <section>
+                <h2>Team: <span class="accent">We Already Built This</span></h2>
+                <p class="subtitle">Ditto is the production-grade reference implementation</p>
+
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="name">Peyton Spencer</div>
+                        <div class="role">Founder & CEO</div>
+                        <div class="desc">OmniAura / Ditto<br>Product vision & strategy</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="name">Omar Barazanji</div>
+                        <div class="role">Co-founder & CTO</div>
+                        <div class="desc">OmniAura / Ditto<br>Architecture & engineering</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="name">Sami Barazanji</div>
+                        <div class="role">Co-founder</div>
+                        <div class="desc">OmniAura / Ditto<br>Engineering & operations</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px;">
+                    <h3 style="font-size: 0.85em; margin-bottom: 12px;">Ditto — Production Traction</h3>
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <div class="number">500+</div>
+                            <div class="label">Users with real memory data</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="number" style="font-size: 1.4em;">Knowledge<br>Graph</div>
+                            <div class="label">With vector search & subject extraction</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="number" style="font-size: 1.4em;">Bi-directional<br>MCP</div>
+                            <div class="label">Server + Client (unique in market)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 10: The Ask -->
+            <section class="center-slide">
+                <h1 style="font-size: 2.2em; margin-bottom: 8px;">
+                    <span class="accent">Memory</span>Net
+                </h1>
+                <h3 style="font-weight: 400; margin-bottom: 32px;">
+                    Decentralized Personal AI Memory for Everyone
+                </h3>
+
+                <div class="stat-grid" style="max-width: 700px; margin: 0 auto;">
+                    <div class="stat-box">
+                        <div class="number" style="font-size: 1.4em;">Greenfield<br>Opportunity</div>
+                        <div class="label">No existing subnet addresses personal AI memory</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" style="font-size: 1.4em;">Production<br>Ready</div>
+                        <div class="label">Ditto's architecture maps directly to miner spec</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" style="font-size: 1.4em;">Universal<br>Access</div>
+                        <div class="label">MCP protocol for any AI tool integration</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <p style="font-size: 0.8em; color: #c0c0d0;">
+                        Let's make AI memory a public good.
+                    </p>
+                    <div style="margin-top: 24px;">
+                        <span class="tag">heyditto.ai</span>
+                        <span class="tag">github.com/omniaura</span>
+                        <span class="tag">@OmniAura</span>
+                    </div>
+                </div>
+
+                <p class="small-text" style="margin-top: 40px; text-align: center;">
+                    Bittensor Subnet Ideathon · February 2026
+                </p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            width: 1280,
+            height: 720,
+            margin: 0.04,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'slide'
+        });
+    </script>
+</body>
+</html>
