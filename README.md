@@ -1,6 +1,6 @@
 # MemoryNet — Decentralized Personal AI Memory Subnet
 
-> A Bittensor subnet that creates a competitive marketplace for AI memory services — enabling user-owned, portable, privacy-preserving memory that works across any AI provider.
+> A Bittensor subnet that creates a competitive marketplace for AI memory services — the memory layer for humans AND autonomous agents. User-owned, portable, privacy-preserving memory that works across any AI provider via MCP + Skills.
 
 ## The Problem
 
@@ -16,7 +16,26 @@ Your personal knowledge, preferences, relationships, and history — the context
 
 **MemoryNet** creates a decentralized, competitive marketplace for AI memory services on Bittensor. Miners compete to provide the highest-quality memory ingestion, retrieval, knowledge graph construction, and context assembly — evaluated by validators using rigorous, automated benchmarks.
 
-The result: **user-owned AI memory** that works across any AI assistant, any provider, any device.
+The result: **user-owned AI memory** that works across any AI assistant, any provider, any device — for humans AND the rapidly growing agent economy.
+
+## The Agent Economy Angle
+
+MemoryNet isn't just for human users chatting with AI. It's infrastructure for the **agent economy**:
+
+- **Autonomous agents need memory.** An agent that books flights, manages code, or handles customer support is only as good as what it remembers about you. Today, agents are stateless — they forget everything between sessions.
+- **Skills + MCP + Memory = the full agent stack.** [Skills](https://github.com/skillmatic-ai/awesome-agent-skills) (the SKILL.md open standard) define what agents can *do*. MCP defines how agents *connect* to tools. MemoryNet provides what agents *know* — the persistent memory substrate that makes Skills and MCP-connected tools actually personalized.
+- **Generative Engine Optimization (GEO).** As AI agents replace search engines (Gartner: 25% drop in traditional search by 2026), the "citation economy" replaces the "click economy." Agents that retrieve and cite information need structured memory to do it well. MemoryNet is the retrieval layer for agents doing GEO — better memory = better citations = better answers.
+- **The TAM is massive.** It's not just 620M human AI users — it's the billions of autonomous agents being deployed across every industry. Every agent needs memory. MemoryNet is the decentralized substrate.
+
+```
+┌─────────────────────────────────────────────────┐
+│              The Agent Stack                     │
+├─────────────────────────────────────────────────┤
+│  Skills (SKILL.md)     → What agents DO          │
+│  MCP (Tools/Resources) → What agents CONNECT to  │
+│  MemoryNet (Memory)    → What agents KNOW         │
+└─────────────────────────────────────────────────┘
+```
 
 ## How It Works
 
@@ -78,10 +97,13 @@ Every miner task requires applied intelligence — there's no shortcut to produc
 
 ```
 ┌─────────────────────────────────────────────┐
-│                  Users / Apps                │
-│  (Ditto, Claude, ChatGPT, custom agents)    │
+│           Users, Apps & Agents              │
+│  (Ditto, Claude, ChatGPT, autonomous agents)│
 ├─────────────────────────────────────────────┤
-│              MCP Protocol Layer              │
+│  Skills Layer (SKILL.md)                    │
+│  (Memory-augmented agent workflows)         │
+├─────────────────────────────────────────────┤
+│  MCP Protocol Layer                         │
 │  (Model Context Protocol — standard API)    │
 ├─────────────────────────────────────────────┤
 │            MemoryNet Subnet (τ)             │
@@ -110,10 +132,12 @@ Every miner task requires applied intelligence — there's no shortcut to produc
 
 ### Why Now
 
-1. **MCP is becoming the standard** — Anthropic's Model Context Protocol enables interoperability between AI tools and memory providers
-2. **Users are demanding data portability** — EU AI Act and growing awareness of data ownership
-3. **AI assistants are converging on memory** — ChatGPT, Claude, and Gemini are all adding memory features, proving demand
-4. **Bittensor enables the right incentive structure** — competition drives quality, decentralization ensures user ownership
+1. **MCP + Skills are the emerging standards** — MCP (60K+ projects) defines tool connectivity; Skills (96K+ on SkillsMP) define agent workflows. MemoryNet completes the stack with persistent memory.
+2. **The agent economy is exploding** — Autonomous agents are being deployed across every industry. Every agent needs persistent memory to function effectively.
+3. **GEO is replacing SEO** — AI agents now mediate information retrieval. Memory quality directly determines citation quality in the "citation economy."
+4. **Users are demanding data portability** — EU AI Act and growing awareness of data ownership
+5. **AI assistants are converging on memory** — ChatGPT, Claude, and Gemini are all adding memory features, proving demand
+6. **Bittensor enables the right incentive structure** — competition drives quality, decentralization ensures user ownership
 
 ## Go-to-Market Strategy
 
@@ -122,19 +146,22 @@ Every miner task requires applied intelligence — there's no shortcut to produc
 - 500+ existing users provide immediate demand and real-world testing
 - Ditto's existing knowledge graph, vector search, and MCP infrastructure serve as the reference miner implementation
 
-### Phase 2: MCP Ecosystem (Months 4-6)
+### Phase 2: MCP + Skills Ecosystem (Months 4-6)
 - Publish MemoryNet MCP server so any AI tool can connect
-- Target Claude Desktop, Cursor, Windsurf, and other MCP-compatible tools
+- Publish memory-augmented Skills (SKILL.md) — reusable agent workflows powered by MemoryNet memory
+- Target Claude Desktop, Cursor, Windsurf, and other MCP/Skills-compatible tools
 - Zero-cost user acquisition: users bring their own AI subscriptions, MemoryNet stores memories
 
-### Phase 3: Developer SDK (Months 7-12)
-- Open-source SDK for AI developers to add persistent memory to any application
-- Managed API for enterprises that want memory-as-a-service without running infrastructure
+### Phase 3: Agent Developer SDK (Months 7-12)
+- Open-source SDK for AI/agent developers to add persistent memory to any application or agent
+- Managed API for enterprises building agent fleets that need shared memory
+- GEO toolkit: structured memory output optimized for agent retrieval and citation
 
-### Phase 4: Memory Wallet (Year 2+)
+### Phase 4: Memory Wallet + Agent Memory Marketplace (Year 2+)
 - Consumer-facing "memory wallet" — own, manage, and port your AI memories
+- Agent memory marketplace — agents can subscribe to domain-specific memory pools
 - Export/import between providers
-- Selective sharing (share memories with family, team, or community)
+- Selective sharing (share memories with family, team, community, or agent swarms)
 
 ## Revenue Model
 

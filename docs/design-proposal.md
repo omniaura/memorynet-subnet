@@ -8,7 +8,9 @@
 
 MemoryNet is a Bittensor subnet that creates a decentralized, competitive marketplace for personal AI memory services. In a world where hundreds of millions of people interact with AI assistants daily, their accumulated knowledge, preferences, and personal context remain locked inside corporate silos — inaccessible, non-portable, and outside user control.
 
-MemoryNet solves this by incentivizing a network of miners to compete on memory quality — ingestion, retrieval, knowledge graph construction, and context assembly — evaluated by validators using rigorous, automated benchmarks. The result is user-owned, portable, privacy-preserving AI memory that works across any AI provider via the Model Context Protocol (MCP).
+MemoryNet solves this by incentivizing a network of miners to compete on memory quality — ingestion, retrieval, knowledge graph construction, and context assembly — evaluated by validators using rigorous, automated benchmarks. The result is user-owned, portable, privacy-preserving AI memory that works across any AI provider via MCP and the emerging Skills standard (SKILL.md).
+
+Critically, MemoryNet serves not just human users but the rapidly growing **agent economy** — where autonomous AI agents need persistent memory to function effectively, execute Skills-based workflows, and power Generative Engine Optimization (GEO).
 
 ---
 
@@ -32,10 +34,25 @@ The pattern is clear: AI memory is becoming essential, but every implementation 
 4. **Quality Ceiling** — Centralized providers have no competitive pressure to improve memory quality
 5. **Privacy Risk** — Centralized memory stores are honeypots for data breaches
 
+### The Agent Economy Gap
+
+Beyond human users, autonomous AI agents are being deployed at scale — coding agents, customer support agents, research agents, sales agents. Every agent that operates across sessions needs persistent memory. Today, agents are overwhelmingly stateless: they forget everything between invocations.
+
+The emerging standards stack makes this clear:
+- **Skills (SKILL.md)** — The open standard (Anthropic, adopted by OpenAI) defining what agents *do*: repeatable, shareable workflows. 96,000+ skills already published.
+- **MCP (Model Context Protocol)** — The standard for how agents *connect* to external tools and data. 60,000+ projects.
+- **Memory (???)** — What agents *know*. No decentralized standard exists. This is the gap MemoryNet fills.
+
+### Generative Engine Optimization (GEO)
+
+The "citation economy" is replacing the "click economy." Gartner predicts a 25% drop in traditional search by 2026 as AI agents become the primary interface for information retrieval. Agents that retrieve and cite information need structured memory — the quality of retrieval directly determines citation quality. MemoryNet provides the memory substrate that makes GEO-aware agents possible.
+
 ### Market Size
 
 - 620M+ monthly active users across major AI assistants (as of early 2026)
+- Billions of autonomous agents being deployed across industries
 - AI personalization market projected at $15B+ by 2028
+- GEO/AI search market growing as agents replace traditional search
 - 89% of users report wanting to "carry their AI context" across tools (Anthropic research, 2025)
 
 ---
@@ -349,33 +366,63 @@ Validators verify that this work was actually performed by testing outputs again
 └─────────────────────────────────────────┘
 ```
 
-### MCP Integration Layer
+### MCP + Skills Integration Layer
 
-MemoryNet exposes its services through the Model Context Protocol (MCP), the emerging standard for AI tool interoperability:
+MemoryNet exposes its services through two complementary standards:
+
+**MCP (Model Context Protocol)** — The connectivity layer. MemoryNet publishes MCP tools that any AI client can discover and use:
 
 ```
-┌──────────────────────────────┐
-│   Any MCP-Compatible Client  │
-│   (Claude, Cursor, Ditto)    │
-├──────────────────────────────┤
-│      MCP Protocol Layer      │
-│   ┌────────────────────┐     │
-│   │ Tools:             │     │
-│   │ • search_memories  │     │
-│   │ • save_memory      │     │
-│   │ • get_graph        │     │
-│   │ • assemble_context │     │
-│   └────────────────────┘     │
-├──────────────────────────────┤
-│   MemoryNet Gateway          │
-│   (routes to best miners)    │
-├──────────────────────────────┤
-│   Bittensor Subnet           │
-│   (miners compete on quality)│
-└──────────────────────────────┘
+┌──────────────────────────────────────────────┐
+│   Any MCP-Compatible Client                  │
+│   (Claude, Cursor, Ditto, autonomous agents) │
+├──────────────────────────────────────────────┤
+│   Skills Layer (SKILL.md)                    │
+│   ┌────────────────────────────────────┐     │
+│   │ Memory-augmented agent workflows:  │     │
+│   │ • /remember — persist context      │     │
+│   │ • /recall — retrieve past context  │     │
+│   │ • /reflect — summarize knowledge   │     │
+│   │ • /learn — update knowledge graph  │     │
+│   └────────────────────────────────────┘     │
+├──────────────────────────────────────────────┤
+│   MCP Protocol Layer                         │
+│   ┌────────────────────────────────────┐     │
+│   │ Tools:                             │     │
+│   │ • search_memories                  │     │
+│   │ • save_memory                      │     │
+│   │ • get_graph                        │     │
+│   │ • assemble_context                 │     │
+│   └────────────────────────────────────┘     │
+├──────────────────────────────────────────────┤
+│   MemoryNet Gateway                          │
+│   (routes to best miners)                    │
+├──────────────────────────────────────────────┤
+│   Bittensor Subnet                           │
+│   (miners compete on quality)                │
+└──────────────────────────────────────────────┘
 ```
 
-This means any AI tool that supports MCP can instantly access MemoryNet's decentralized memory — no custom integration required.
+**Skills (SKILL.md)** — The workflow layer. MemoryNet publishes reusable Skills that define memory-augmented agent workflows. Skills are lightweight, portable, and composable — an agent equipped with MemoryNet Skills automatically gains persistent memory across sessions.
+
+Example MemoryNet Skill:
+
+```yaml
+# /remember — Persist important context from the current conversation
+name: remember
+description: Extract and save important facts, preferences, and context from the current conversation to MemoryNet
+inputs:
+  - conversation: The current conversation to extract memories from
+steps:
+  1. Use MCP tool `save_memory` to ingest conversation
+  2. Use MCP tool `get_graph` to update knowledge graph
+  3. Confirm what was remembered to the user/agent
+```
+
+This dual-layer approach means:
+- Any MCP client gets raw memory API access (tools)
+- Any Skills-compatible agent gets pre-built memory workflows (no integration effort)
+- The combination enables memory-augmented agents that improve over time
 
 ---
 
@@ -425,25 +472,29 @@ Ditto is an AI companion with the most advanced personal memory system in produc
 - Validators use Ditto's production data patterns for evaluation scenarios
 - Demonstrate real-world usage from Day 1
 
-### Phase 2: MCP Ecosystem Expansion (Months 4-6)
+### Phase 2: MCP + Skills Ecosystem (Months 4-6)
 
 - Publish MemoryNet MCP server for public use
-- Target MCP-compatible tools: Claude Desktop, Cursor, Windsurf, VS Code + Continue
+- Publish memory-augmented Skills (SKILL.md) — `/remember`, `/recall`, `/reflect`, `/learn`
+- Target MCP/Skills-compatible tools: Claude Desktop, Cursor, Windsurf, VS Code + Continue, Codex CLI
+- Publish Skills to SkillsMP marketplace (96K+ existing skills = massive distribution)
 - Create developer documentation and quickstart guides
 - Partner with 2-3 additional AI applications for integration
 
-### Phase 3: Developer SDK (Months 7-12)
+### Phase 3: Agent Developer SDK + GEO Toolkit (Months 7-12)
 
-- Open-source TypeScript and Python SDKs
-- Managed API for developers who don't want to interact with Bittensor directly
-- Comprehensive documentation, tutorials, and example applications
+- Open-source TypeScript and Python SDKs for agent developers
+- Managed API for enterprises building agent fleets that need shared persistent memory
+- GEO toolkit: structured memory output optimized for agent retrieval and citation quality
+- Agent memory profiles: pre-built memory schemas for common agent archetypes (coding agent, support agent, research agent)
 - Enterprise features: team memory, role-based access, audit logs
 
-### Phase 4: Memory Wallet (Year 2+)
+### Phase 4: Memory Wallet + Agent Memory Marketplace (Year 2+)
 
 - Consumer-facing "memory wallet" for managing personal AI memories
+- Agent memory marketplace — agents can subscribe to domain-specific memory pools
 - Import/export across providers
-- Selective sharing (family, team, community memory pools)
+- Selective sharing (family, team, community, agent swarm memory pools)
 - Mobile app for memory management
 
 ### User Acquisition Channels

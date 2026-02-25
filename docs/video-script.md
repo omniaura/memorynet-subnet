@@ -84,23 +84,31 @@ There's no shortcut. You can't game this with brute-force compute. Every task re
 
 ---
 
-## MCP INTEGRATION (4:45 - 5:30)
+## THE AGENT ECONOMY & SKILLS + MCP (4:45 - 5:45)
 
-**[Screen: MCP protocol diagram showing multiple AI tools connecting to MemoryNet]**
+**[Screen: The Agent Stack diagram — Skills / MCP / MemoryNet]**
 
-"Here's what makes MemoryNet truly powerful: it's built on the Model Context Protocol, or MCP.
+"Now here's the bigger picture that makes MemoryNet a truly massive opportunity.
 
-MCP is becoming the standard for AI tool interoperability. Anthropic created it, and it's already supported by Claude Desktop, Cursor, Windsurf, VS Code, and dozens of other tools.
+We're in 2026, and the agent economy is exploding. Autonomous AI agents — coding agents, support agents, research agents, sales agents — are being deployed everywhere. But here's the thing: almost all of them are stateless. They forget everything between sessions.
 
-MemoryNet exposes all its memory services as MCP tools — search_memories, save_memory, get_graph, assemble_context.
+**[Screen: Three-layer stack appearing]**
 
-This means ANY MCP-compatible AI tool can instantly connect to MemoryNet and access your decentralized memories. No custom integration. No vendor lock-in. Just plug in and your AI remembers you.
+The emerging standards stack makes this crystal clear:
 
-Your memories become truly portable — use them in Claude today, ChatGPT tomorrow, and your custom AI agent next week. All from the same decentralized memory store."
+- **Skills** — the SKILL.md open standard from Anthropic, adopted by OpenAI — defines what agents DO. There are already 96,000 skills published. These are reusable agent workflows.
+- **MCP** — the Model Context Protocol — defines what agents CONNECT to. 60,000+ projects use it. It's the USB-C of AI.
+- **Memory** — what agents KNOW. And right now? There's no decentralized standard for this. This is the gap. This is what MemoryNet fills.
+
+**[Screen: GEO concept — citation economy replacing click economy]**
+
+And there's another angle: Generative Engine Optimization, or GEO. Gartner predicts traditional search drops 25% by 2026 as AI agents become the primary interface for information retrieval. We're moving from a click economy to a citation economy. Agents that retrieve and cite information need structured, high-quality memory. MemoryNet is the retrieval substrate that powers GEO-aware agents.
+
+MemoryNet publishes both MCP tools AND Skills. An agent equipped with MemoryNet Skills like /remember, /recall, /reflect gets persistent memory with zero integration effort. It just works."
 
 ---
 
-## WHY WE'RE THE TEAM TO BUILD THIS (5:30 - 6:30)
+## WHY WE'RE THE TEAM TO BUILD THIS (5:45 - 6:45)
 
 **[Screen: Ditto app screenshots — knowledge graph, memory search, MCP settings]**
 
@@ -122,38 +130,39 @@ Ditto becomes the reference miner implementation AND the first customer. Real us
 
 ---
 
-## GO-TO-MARKET (6:30 - 7:15)
+## GO-TO-MARKET (6:45 - 7:30)
 
 **[Screen: Phase diagram]**
 
 "Our go-to-market is concrete:
 
-Phase 1: Ditto integrates MemoryNet as its memory backend. 500+ users immediately.
+Phase 1: Ditto integrates MemoryNet as its memory backend. 500+ users immediately. Real demand from Day 1.
 
-Phase 2: We publish the MCP server publicly. Any AI tool — Claude Desktop, Cursor, custom agents — can connect and use MemoryNet memory.
+Phase 2: We publish both MCP tools AND memory Skills to the Skills marketplace — 96,000 skills already there, massive distribution. Any agent gains persistent memory with zero effort. Claude Desktop, Cursor, Codex CLI — they all just work.
 
-Phase 3: Open-source SDKs for developers. Make it trivial to add persistent memory to any AI application.
+Phase 3: Open-source agent SDKs plus a GEO toolkit. Make it trivial to build memory-aware agents that retrieve and cite information better than stateless ones.
 
-Phase 4: Consumer memory wallet. Own, manage, and port your AI memories like you'd manage a crypto wallet.
+Phase 4: Consumer memory wallet plus an agent memory marketplace. Agents can subscribe to domain-specific memory pools. Humans manage their AI memories like a crypto wallet.
 
-Each phase expands the user base and increases demand for miner services, creating a virtuous cycle of quality improvement."
+Each phase expands both the human AND agent user base, creating a compounding demand cycle for miner services."
 
 ---
 
-## CLOSING (7:15 - 7:45)
+## CLOSING (7:30 - 8:00)
 
 **[Screen: Final slide with key points]**
 
 "To recap:
 
-- AI memory is a massive, unsolved problem affecting 620 million users
-- Current solutions are walled gardens with no portability or ownership
-- MemoryNet creates a competitive marketplace for memory services on Bittensor
-- Miners compete on quality; validators ensure integrity; users own their data
-- MCP provides the interoperability layer for universal access
-- We've already built the production system — now we're decentralizing it
+- AI memory is broken — 620 million human users AND billions of agents need persistent memory
+- Skills define what agents do. MCP defines what they connect to. MemoryNet defines what they know.
+- Current solutions are walled gardens. MemoryNet is decentralized, competitive, and user-owned.
+- Miners compete on quality; validators ensure integrity; Bittensor aligns incentives
+- MCP + Skills provide the interoperability layer — instant access for any AI tool or agent
+- GEO: better memory = better retrieval = better citations in the agent-driven citation economy
+- We've already built the production system with Ditto — now we're decentralizing it
 
-We're MemoryNet. Let's make AI memory a public good.
+We're MemoryNet — the memory layer for the agent economy. Let's make AI memory a public good.
 
 Thanks for watching — check out the links below for our full design proposal and pitch deck."
 

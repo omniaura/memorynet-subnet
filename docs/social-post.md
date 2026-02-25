@@ -6,13 +6,13 @@
 
 ### Tweet 1 (Main)
 
-🧠 Introducing MemoryNet — a @baborabittensor subnet that decentralizes personal AI memory.
+🧠 Introducing MemoryNet — a @baborabittensor subnet that decentralizes AI memory for humans AND agents.
 
-620M+ people use AI assistants daily. Every one of them is building up memories, preferences, and personal context...
+Skills define what agents DO.
+MCP defines what agents CONNECT to.
+MemoryNet defines what agents KNOW.
 
-...locked inside corporate walled gardens.
-
-MemoryNet changes that. 🧵
+The missing layer of the agent stack. 🧵
 
 ---
 
@@ -58,16 +58,16 @@ No shortcuts — every task requires genuine AI intelligence. This is real proof
 
 ### Tweet 5
 
-The killer feature: MCP (Model Context Protocol) integration.
+The killer feature: Skills + MCP integration.
 
-MemoryNet memories work with ANY MCP-compatible AI tool:
-• Claude Desktop
-• Cursor
-• VS Code + Continue
-• Custom agents
-• And more
+Skills (SKILL.md) — 96K+ published — define agent workflows.
+MCP (60K+ projects) — defines tool connectivity.
+MemoryNet — defines persistent memory.
 
-One memory store. Every AI tool. True portability.
+We publish both MCP tools AND memory Skills:
+/remember · /recall · /reflect · /learn
+
+Any agent gains memory with zero integration effort.
 
 ---
 
@@ -88,6 +88,20 @@ Ditto = MemoryNet's reference implementation.
 
 ### Tweet 7
 
+The bigger picture: GEO (Generative Engine Optimization).
+
+AI agents are replacing search. Gartner: -25% traditional search by 2026.
+
+In the "citation economy," agents that retrieve + cite info need quality memory.
+
+MemoryNet is the retrieval substrate powering GEO-aware agents.
+
+Better memory → better citations → better answers.
+
+---
+
+### Tweet 8
+
 Built by @OmniAura:
 🔹 @peytonspencer — Founder & CEO
 🔹 @omarbarazanji — Co-founder & CTO
@@ -96,9 +110,11 @@ Built by @OmniAura:
 Full design proposal + pitch deck:
 🔗 [GitHub link]
 
-Let's make AI memory a public good.
+Skills define what agents do.
+MCP defines what they connect to.
+MemoryNet defines what they know.
 
-#Bittensor #TAO #SubnetIdeathon #AI #DeAI
+#Bittensor #TAO #SubnetIdeathon #AI #DeAI #GEO #AgentEconomy
 
 ---
 
